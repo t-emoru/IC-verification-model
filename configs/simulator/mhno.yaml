@@ -1,0 +1,5 @@
+# Stage 4/7 whole-horizon comparator: multi-head neural operator with
+# time-specific projection heads predicting full time evolution in one forward
+# pass. The structural alternative to iterative correction. [M10]
+model:
+  name: mhno_adapter

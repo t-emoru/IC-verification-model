@@ -1,0 +1,15 @@
+# Dual predictability horizons. [ENG; M1]
+#
+#   H_pix = max{h : pixel_metric(h)         <= eps_pix}
+#   H_sci = max{h : scientific_distance(h)  <= eps_sci}
+#
+# Motivation: long-time microstructural statistics can remain useful after exact
+# image correspondence has degraded, so a single horizon conflates two different
+# scientific claims. [M1]
+#
+# THRESHOLDS ARE PREREGISTERED. Fill these in docs/PREREGISTRATION.md and freeze
+# them BEFORE any test-set evaluation. A run that sets them afterwards is not a
+# valid result.
+eps_pix: null
+eps_sci: null
+horizons: []

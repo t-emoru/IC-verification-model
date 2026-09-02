@@ -1,0 +1,30 @@
+# data payloads - never committed; manifests are committed, archives are not
+data/raw/**
+data/processed/**
+!data/**/.gitkeep
+!data/manifests/*.md
+
+# run outputs
+eval/
+experiments/runs/**
+!experiments/runs/.gitkeep
+checkpoints/
+wandb/
+*.ckpt
+*.pt
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,13 @@
+# Starting training configuration. A PROJECT STARTING POINT, NOT A CLAIMED
+# OPTIMUM. Actual batch/LR/epoch settings are selected by validation and
+# profiling in this repository. [ENG; O1]
+optimizer: adamw               # decoupled weight decay [O1]
+lr: 3.0e-4
+weight_decay: 1.0e-2
+precision: bf16_or_fp16
+grad_clip: 1.0
+scheduler: warmup_cosine
+batch_size_64sq: 32_to_128_profiled
+max_epochs: 100_to_200_with_early_stopping
+checkpoint_selection: scientific   # scientific | pixel  (ablated in I.5)
+seeds: [11, 23, 47]                # >=3 seeds for any architecture/ablation claim [ENG; T4]

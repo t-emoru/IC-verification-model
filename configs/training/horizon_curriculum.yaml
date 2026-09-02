@@ -1,0 +1,9 @@
+# Horizon curriculum. [ENG] - compare against uniform/direct training rather than
+# presenting it as established. [N4]
+phases:
+  - name: phase_1
+    description: delta = 1 / short horizon
+  - name: phase_2
+    description: mixed short + medium horizons
+  - name: phase_3
+    description: log-uniform or balanced sampling over the declared training range

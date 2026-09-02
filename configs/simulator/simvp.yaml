@@ -1,0 +1,3 @@
+# B3 - SimVP recurrent-free spatiotemporal control. [T3, T4]
+model:
+  name: simvp

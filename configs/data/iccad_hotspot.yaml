@@ -1,0 +1,25 @@
+# ICCAD-2012 style hotspot benchmark for the OPTIONAL perception stage. [L4]
+# Highly imbalanced. Strong ICCAD-2012 numbers are known to overstate
+# generalisation to harder unseen pattern distributions, so benchmark splits are
+# retained for literature comparison AND a harder design/OOD probe is added.
+# Report recall/false alarms/PR and cost-sensitive operating points, not accuracy. [L5, L6]
+
+domain: lithography
+task: hotspot_detection
+
+manifest: data/manifests/          # frozen in Stage 0; run is refused if absent
+split:
+  group_by: parent_id              # microstructure: parent sim/seed/IC; litho: source_design
+  preserve_official_test: true
+preprocessing:
+  # Global affine only, and only after Stage 0 verifies range and semantics.
+  # Never per-image standardise a conserved composition field. [ENG; P1, M1]
+  scaling: pending_stage0
+  boundary: process_aware          # no universal zero padding [M1, P1, P2]
+  augmentation: symmetry_gated     # paired across input/target, label-aware [M1, P3]
+sampler:
+  history_frames: 1                # ablate 1, 2, 4, 10  (I.4)
+  mode: random_horizon             # one_step | random_horizon | multi_horizon | whole_horizon
+  delta_min: 1
+  delta_max: 50
+  sampling: log_uniform_or_curriculum

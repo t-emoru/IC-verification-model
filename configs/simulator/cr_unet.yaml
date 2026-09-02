@@ -1,0 +1,28 @@
+# B4 - Conditional Residual U-Net: the primary arbitrary-horizon POC simulator.
+# Multi-resolution skip paths (U-Net) + FiLM conditioning + residual output. [C2, C3]
+# Zero-initialising the final residual projection makes the initial map close to
+# persistence. This is an implementation prior TO BE ABLATED, not a proven
+# optimum for this deposit. [ENG; C2]
+model:
+  name: cr_unet
+  base_width: 32                 # 32 -> 64 -> 128 -> 256, 2 ResBlocks/stage
+  history_frames: 1
+  residual_output: true          # only where input/output coordinates align
+  low_res_attention: false
+  norm: groupnorm                # [C5]
+  activation: silu
+conditioning:
+  delta: fourier
+  absolute_time: ablate
+  process_params: true_if_verified
+  perception_context: false      # Mode 2 / Stage 3 only
+train:
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  precision: bf16_or_fp16
+  grad_clip: 1.0
+loss:
+  l1: 1.0
+  gradient: 0.5
+  spectral: 0.1

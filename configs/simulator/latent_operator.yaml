@@ -1,0 +1,11 @@
+# Intermediate world model: convolutional autoencoder -> latent operator -> decoder.
+# [M3, M4, N6]
+# The autoencoder reconstruction error MUST be reported separately as an
+# irreducible representation floor, otherwise the decoder hides simulator error.
+# [ENG; M3, M4]
+model:
+  name: latent_operator
+  autoencoder: conv_ae
+  operator: fno            # fno | deeponet | compact_temporal
+report:
+  reconstruction_floor: true   # mandatory

@@ -1,0 +1,11 @@
+# Stage 1 core baseline table (I.1). Gate B: at least one learned model must beat
+# the trivial baselines by a statistically and scientifically meaningful margin on
+# held-out PARENT trajectories, and preserve declared scientific trends. [ENG; M1]
+arms:
+  - baseline_persistence   # B0 null skill [ENG; M1]
+  - convlstm               # B1 recurrent [T1]
+  - e3dlstm                # B2 historical comparator [T2, M1]
+  - simvp                  # B3 recurrent-free [T3, T4]
+  - cr_unet                # B4 primary POC [C2, C3]
+  - fno                    # B5 operator/resolution [N1, M7]
+seeds: [11, 23, 47]

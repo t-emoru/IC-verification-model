@@ -1,0 +1,8 @@
+# Citation metadata. Populate authors/DOI at first release. Upstream datasets and
+# benchmarks are cited separately in docs/ references ([D1], [L1], [L3], [L4]) and
+# must be cited by any downstream publication using this repository.
+cff-version: 1.2.0
+title: "scientific_world_model"
+message: "If you use this software, cite it and the upstream datasets it consumes."
+type: software
+authors: []

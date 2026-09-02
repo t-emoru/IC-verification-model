@@ -1,0 +1,15 @@
+# Lithography validation delegates to the official benchmark harness rather than
+# silently reimplementing incompatible metrics. [L1, L2, L3]
+source: official_benchmark
+metrics_from_benchmark: true
+report:
+  aerial_resist_error: true
+  print_agreement: true
+  l2: true
+  pvb: true
+  epe: true
+  manufacturability: true
+  runtime: true
+hotspot:
+  metrics: [recall, false_alarm, pr, cost_sensitive]
+  document_benchmark_limitation: true    # [L6]

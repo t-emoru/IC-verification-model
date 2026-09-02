@@ -1,0 +1,5 @@
+# B2 - E3D-LSTM-compatible historical reproduction. This is the comparator that
+# most closely reproduces the original problem setting of the source
+# microstructure work. [T2, M1]
+model:
+  name: e3dlstm_adapter

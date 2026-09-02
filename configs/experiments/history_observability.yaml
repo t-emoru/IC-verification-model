@@ -1,0 +1,7 @@
+# History/observability sweep (I.4). Tests H3.
+# [HYP] The strongest history gain is EXPECTED for dendrite because coupled
+# thermal dynamics can be hidden from the visible phase field. This expectation
+# is tested, not assumed. [M1, P3]
+history_frames: [1, 2, 4, 10]
+processes: [plane_wave, grain_growth, spinodal, dendrite]
+seeds: [11, 23, 47]

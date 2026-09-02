@@ -1,0 +1,27 @@
+# Grain growth split of the Mendeley deposit. Multi-order-parameter phase-field
+# source with periodic boundaries. [D1, M1, P2]
+# Deposit-described testing: 1000 sequences x 200 frames at 64^2, plus 100
+# sequences x 200 frames at 256^2 (resolution-transfer probe).
+# NOTE: parent identity may be unrecoverable from flattened storage. If so, set
+# parent_id_recoverable=false and PRESERVE THE OFFICIAL PARTITION. Never invent a
+# frame-level random split. [ENG; D1, M1]
+
+domain: microstructure
+process: grain_growth
+
+manifest: data/manifests/          # frozen in Stage 0; run is refused if absent
+split:
+  group_by: parent_id              # microstructure: parent sim/seed/IC; litho: source_design
+  preserve_official_test: true
+preprocessing:
+  # Global affine only, and only after Stage 0 verifies range and semantics.
+  # Never per-image standardise a conserved composition field. [ENG; P1, M1]
+  scaling: pending_stage0
+  boundary: process_aware          # no universal zero padding [M1, P1, P2]
+  augmentation: symmetry_gated     # paired across input/target, label-aware [M1, P3]
+sampler:
+  history_frames: 1                # ablate 1, 2, 4, 10  (I.4)
+  mode: random_horizon             # one_step | random_horizon | multi_horizon | whole_horizon
+  delta_min: 1
+  delta_max: 50
+  sampling: log_uniform_or_curriculum

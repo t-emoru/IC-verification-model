@@ -1,0 +1,14 @@
+# Stage 4 long-horizon comparison (I.3). Tests H2.
+# Two distinct research responses to error accumulation are compared directly:
+# iterative correction (PDE-Refiner) versus simultaneous horizon prediction (MHNO).
+arms:
+  - recursive_one_step
+  - pushforward_dense
+  - arbitrary_horizon_direct
+  - anchor_plus_short_rollout
+  - whole_horizon_operator
+  - refinement_rollout
+report: [error_vs_horizon, h_pix, h_sci, stability_class, conservation_drift, wallclock, nfe]
+diagnostics:
+  semigroup_consistency: true   # compare F(F(X,t1),t2) vs F(X,t1+t2) [ENG; N1, M1]
+seeds: [11, 23, 47]

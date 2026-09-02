@@ -1,0 +1,8 @@
+# Stage 7 stochastic proposers: cVAE / latent-diffusion candidate generation plus
+# sampling-and-ranking. [G2, G6, M8]
+# Activated only once held-out data demonstrate conditional multimodality that
+# ensembles, cVAEs or refinement do not already represent. [ENG; G5, G6, U1, N3]
+model:
+  name: latent_proposer
+  family: cvae            # cvae | diffusion
+enabled: false

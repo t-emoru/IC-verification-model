@@ -1,0 +1,12 @@
+# Physics ablations (I.5). Tests H4. Each term is ablated ONE AT A TIME.
+# Physics terms are never switched on merely because the source data came from a
+# PDE solver. [ENG; M1, P1, P2, P3]
+arms:
+  - spinodal_mass_projection_on_off    # ONLY after Stage-0 verification [VERIFY; P1, M1]
+  - correct_bc_vs_generic_padding      # diagnostic [M1, P1, P2]
+  - pixel_only
+  - plus_gradient
+  - plus_spectral
+  - plus_verified_physics
+  - scientific_vs_pixel_checkpoint_selection   # [ENG; M1]
+seeds: [11, 23, 47]

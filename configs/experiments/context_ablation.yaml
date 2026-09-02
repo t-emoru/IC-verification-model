@@ -1,0 +1,14 @@
+# Stage 3 five-arm context-value experiment (I.2). Tests H1.
+# Identical forward backbone, budget and seeds across all arms.
+#
+# Gate D: explicit semantic context stays in the simulator ONLY if arm 2 beats
+# arm 1 beyond seed variance AND arm 4 rejects capacity/regularisation confounds.
+# If oracle context does not beat no-context, the semantic label carries no
+# incremental forecasting information and leaves the critical path. [ENG; C3, U2, M1]
+arms:
+  - no_context
+  - oracle_context
+  - predicted_soft_context
+  - shuffled_context          # detects regularisation/capacity confounds
+  - shared_latent_only        # tests whether continuous learned state suffices
+seeds: [11, 23, 47]

@@ -1,0 +1,12 @@
+# Lithography hotspot detector - the one perception task with direct benchmark
+# precedent. [L5]
+# Loss selection follows class imbalance; calibration is evaluated post-hoc, not
+# assumed. Operating point is cost-sensitive, not argmax. [L5, U2, L6]
+model:
+  name: hotspot_cnn
+loss: focal_or_weighted_ce
+report:
+  recall: true
+  false_alarm: true
+  pr_curve: true
+  ood_design_probe: true

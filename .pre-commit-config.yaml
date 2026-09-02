@@ -1,0 +1,16 @@
+# Pre-commit hooks. The manifest-integrity hook is project-specific: frozen
+# manifests under data/manifests/ must not change silently, because split
+# integrity is the basis of every training claim (TECHNICAL_IMPLEMENTATION.md B.4).
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: ""
+    hooks:
+      - id: ruff
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: manifest-freeze-check
+        name: refuse silent edits to frozen manifests
+        entry: python scripts/02_validate_data.py --freeze-check
+        language: system
+        files: ^data/manifests/

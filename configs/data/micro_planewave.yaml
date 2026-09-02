@@ -1,0 +1,24 @@
+# Plane-wave propagation split of the Mendeley "RNN data" deposit. [D1, M1]
+# Deposit-described packaging: train (240, 200, 64, 64); val (30, 200, 64, 64);
+# dedicated long-horizon / parameter test files. All shapes below are the
+# *claimed* values and must be reconciled against the actual archive in Stage 0.
+
+domain: microstructure
+process: plane_wave
+
+manifest: data/manifests/          # frozen in Stage 0; run is refused if absent
+split:
+  group_by: parent_id              # microstructure: parent sim/seed/IC; litho: source_design
+  preserve_official_test: true
+preprocessing:
+  # Global affine only, and only after Stage 0 verifies range and semantics.
+  # Never per-image standardise a conserved composition field. [ENG; P1, M1]
+  scaling: pending_stage0
+  boundary: process_aware          # no universal zero padding [M1, P1, P2]
+  augmentation: symmetry_gated     # paired across input/target, label-aware [M1, P3]
+sampler:
+  history_frames: 1                # ablate 1, 2, 4, 10  (I.4)
+  mode: random_horizon             # one_step | random_horizon | multi_horizon | whole_horizon
+  delta_min: 1
+  delta_max: 50
+  sampling: log_uniform_or_curriculum

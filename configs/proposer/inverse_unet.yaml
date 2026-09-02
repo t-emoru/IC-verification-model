@@ -1,0 +1,8 @@
+# Lithography target -> mask proposal network (Neural-ILT style). [C2, L9]
+# Mask similarity alone CANNOT define success. Every candidate is simulated and
+# scored on printed consequence. [ENG; L1, L9]
+model:
+  name: inverse_unet
+objective:
+  mask_similarity: auxiliary_only
+  simulator_validated: required

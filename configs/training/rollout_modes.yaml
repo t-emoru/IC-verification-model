@@ -1,0 +1,11 @@
+# Long-horizon rollout modes compared in Stage 4. [N3, N4, M10]
+# Pushforward is a SEPARATE ARM from the curriculum, not a variant of it.
+mode: recursive_one_step
+# one of:
+#   recursive_one_step        naive autoregression; the distribution-shift control
+#   pushforward_dense         training exposure to model-generated states [N4]
+#   arbitrary_horizon_direct  single query at target time
+#   anchor_plus_short_rollout hybrid re-anchoring [M6]
+#   whole_horizon_operator    full trajectory in one pass [M10]
+#   refinement_rollout        iterative correction + UQ [N3]
+report: [error_vs_horizon, h_pix, h_sci, stability_class, conservation_drift, wallclock, nfe]

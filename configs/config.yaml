@@ -1,0 +1,17 @@
+# Top-level composition defaults. Overridden per run on the command line.
+# Spec: TECHNICAL_IMPLEMENTATION.md O.
+
+defaults:
+  - data: micro_grain_growth
+  - simulator: cr_unet
+  - training: default
+  - validator: microstructure
+  - perception: null     # optional stage - null means Mode 1 (simulation only)
+  - proposer: null       # optional stage - null means no closed loop
+
+run:
+  mode: simulation_only  # simulation_only | perception_assisted | closed_loop_proposal
+  seed: 11
+  output_root: eval/
+  # Provenance fields (git SHA, dirty flag, package versions, GPU, manifest hash,
+  # preprocessing version, checkpoint hash) are captured automatically. H.3.

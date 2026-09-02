@@ -1,0 +1,6 @@
+# B0 - persistence/identity and linear extrapolation. Null-skill controls. [ENG; M1]
+# Mandatory in every simulator comparison: short horizons are strongly correlated
+# and will otherwise let trivial skill masquerade as model skill.
+model:
+  name: persistence      # persistence | linear_extrapolation
+  trainable: false

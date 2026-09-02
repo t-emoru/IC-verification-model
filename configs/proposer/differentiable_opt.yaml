@@ -1,0 +1,8 @@
+# Differentiable optimisation through the forward model / trusted simulator.
+# Serves lithography refinement and the Stage-8 microstructure parameter search.
+# [L9, L10, N6]
+optimizer:
+  name: differentiable_refinement
+guard:
+  ood_reject: true          # candidates outside the validated envelope are rejected
+  trusted_resimulation: where_feasible   # [M6]

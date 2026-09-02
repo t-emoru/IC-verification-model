@@ -1,0 +1,63 @@
+# Package metadata and tooling configuration.
+# Dependency versions are deliberately unpinned in this skeleton; they are pinned
+# during Stage 0 alongside the environment record written by
+# `swm.training.provenance` (TECHNICAL_IMPLEMENTATION.md H.3).
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swm"
+version = "0.0.0"
+description = "Modular scientific perception, forward simulation, proposal and forward validation"
+requires-python = ">=3.11"
+dependencies = [
+    # numerical / tensor stack
+    # "torch",
+    # "numpy",
+    # "scipy",
+    # data / manifests
+    # "pandas",
+    # "pyarrow",
+    # "h5py",
+    # config
+    # "omegaconf",
+    # "hydra-core",
+    # metrics / imaging
+    # "scikit-image",
+    # "scikit-learn",
+    # visualization
+    # "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    # "pytest",
+    # "pytest-xdist",
+    # "ruff",
+    # "mypy",
+    # "pre-commit",
+]
+graph = [
+    # "torch-geometric",   # Stage 7 graph / GCN-LSTM comparators only
+]
+litho = [
+    # LithoBench and OpenILT are consumed as pinned external checkouts, not as
+    # PyPI dependencies. Record the exact commit in configs/data/lithobench.yaml.
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: long-rollout and multi-seed tests",
+    "gpu: requires CUDA",
+    "requires_data: requires a completed Stage-0 audit and frozen manifests",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]

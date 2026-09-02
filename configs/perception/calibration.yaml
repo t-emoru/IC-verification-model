@@ -1,0 +1,13 @@
+# Post-hoc calibration and OOD scoring for perception outputs. [U2, U1]
+# The simulator may consume soft probabilities or embeddings ONLY under an
+# explicit ablation config - perception is never hard-wired into the forward
+# simulator. [ENG; C3, U2]
+calibration:
+  method: temperature_scaling
+  fit_on: validation
+  report: [ece, reliability_diagram]
+ood:
+  scorer: mahalanobis_or_ensemble_disagreement
+  # No OOD method is declared adequate until deliberately shifted
+  # parameter/design sets are tested. [ENG; U1, L6]
+  shifted_set_required: true

@@ -1,0 +1,7 @@
+# Stage 4/7 refinement comparator. Targets neglected non-dominant/high-frequency
+# components as the long-rollout failure mode, and supplies predictive
+# uncertainty. Report NFE alongside accuracy - refinement buys accuracy with
+# compute. [N3]
+model:
+  name: pde_refiner
+  refinement_steps: null

@@ -1,0 +1,8 @@
+# Stage 4 resolution transfer: train at 64^2, evaluate at 256^2 using the
+# deposit's dedicated high-resolution test files. This is the operator inductive
+# bias's headline claim and one of the preregistered promotion capabilities
+# under Gate E. [N1, M7, D1]
+train_resolution: 64
+eval_resolutions: [64, 128, 256]
+arms: [cr_unet, simvp, fno, latent_operator]
+seeds: [11, 23, 47]

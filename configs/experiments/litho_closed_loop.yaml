@@ -1,0 +1,13 @@
+# Stage 6 lithography closed loop. Tests H5.
+# Gate G: proposal success is SIMULATOR-VALIDATED improvement, never internal
+# proposal loss. Compare proposal-only inverse network output against
+# simulator-refined/ranked candidates from IDENTICAL initial proposals. [L1, L9, L10]
+perception:
+  hotspot: optional
+simulation:
+  benchmark: lithobench
+proposal:
+  model: inverse_unet
+validation:
+  official_simulator: true
+  metrics_from_benchmark: true

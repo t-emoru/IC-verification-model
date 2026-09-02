@@ -1,0 +1,4 @@
+# Stage 7 graph dynamics comparator (GNN / physics-informed GCN-LSTM). Motivated
+# by adaptive spatiotemporal resolution and 2D/3D long-term forecasting. [M5, M9]
+model:
+  name: graph_model

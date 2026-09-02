@@ -1,0 +1,14 @@
+# Process-specific scientific validators. Physical correctness differs by
+# process, so the registry is domain-specific by construction. [ENG; M1, L1]
+validators:
+  plane_wave:    [pixel, ssim, analytic_amplitude_phase_frequency_decay]   # [M1, E1]
+  grain_growth:  [pixel, ssim, grain_count_area_size, coarsening_trend, topology_events]  # [M1, P2]
+  spinodal:      [pixel, ssim, mean_composition_drift, structure_factor, morphology]      # [P1, M1]
+  dendrite:      [pixel, ssim, branch_tip_morphology, stratified_by_K_and_ood]            # [M1, P3]
+# Dendrite caveat: do not claim complete thermodynamic validity from the phase
+# field alone when temperature is unobserved. [M1, P3, D1]
+secondary_only:
+  # FID/LPIPS were defined in natural-image feature spaces. No automatic
+  # scientific validity on phase fields. Never a selection criterion. [ENG; E2, E3]
+  fid: false
+  lpips: false

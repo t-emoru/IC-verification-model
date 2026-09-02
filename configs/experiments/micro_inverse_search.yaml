@@ -1,0 +1,9 @@
+# Stage 8 microstructure inverse-design study. Tests H6. [SPEC]
+# BLOCKED until (a) controllable parameter metadata are verified and (b) a
+# trusted validation route exists. A broad claim of "generate a processing recipe
+# for any desired microstructure" is NOT supported by a forward-trajectory
+# deposit and is not a POC success criterion. [D1, M3, M6, M8]
+enabled: false
+arms:
+  - parameter_optimisation_inside_validated_support
+  - extrapolative_proposal        # trusted solver decides whether the surrogate was exploited

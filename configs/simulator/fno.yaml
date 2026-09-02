@@ -1,0 +1,8 @@
+# B5 - Fourier Neural Operator. Operator inductive bias and the repository's
+# resolution-transfer control (64^2 -> 256^2). [N1, M7]
+# Respect implementation-specific limitations of complex-valued layers under
+# mixed precision and DDP. [ENG; L2]
+model:
+  name: fno
+  modes: null
+  width: null
