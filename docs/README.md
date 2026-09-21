@@ -5,6 +5,8 @@
 | `EXECUTIVE_PROJECT_PROPOSAL.md` | delivered | accepted framing, stage plan, risk register |
 | `MODEL_RESEARCH.md` | delivered | literature basis, model-family matrix, hypotheses |
 | `TECHNICAL_IMPLEMENTATION.md` | delivered | engineering specification, authoritative for code |
+| `DATA_LAYOUT.md` | delivered | where the four corpora live and why |
+| `DATA_INVENTORY.md` | generated | what is actually on disk (`scripts/03_inventory_raw.py`) |
 | `DATA_AUDIT.md` | **template - blocking** | Stage-0 output; gates all training claims |
 | `PREREGISTRATION.md` | template | tolerances and hypotheses fixed before test evaluation |
 | `GATES.md` | template | Gate A-G evidence ledger |

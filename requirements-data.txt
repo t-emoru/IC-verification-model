@@ -1,0 +1,10 @@
+# Stage-0 inventory and preview tooling only. Deliberately small: this must run
+# on a laptop with no GPU, before any training dependency is installed.
+numpy>=1.24
+matplotlib>=3.7
+pillow>=10.0
+
+# Optional, only if the layout folders turn out to hold GDSII/OASIS:
+#   pip install gdstk
+# Optional, for writing parquet manifests instead of csv:
+#   pip install pandas pyarrow
